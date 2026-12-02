@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internet History | Cyber Timeline</title>
+    <style>
+        body { background: #0a0a0c; color: #e0e0e0; font-family: 'Segoe UI', sans-serif; margin: 0; display: flex; flex-direction: column; align-items: center; line-height: 1.6; }
+        header { text-align: center; padding: 2rem; background: linear-gradient(to bottom, #1a1a2e, #0a0a0c); width: 100%; }
+        h1 { color: #00f2ff; text-shadow: 0 0 10px #00f2ff; margin: 0; }
+        .container { max-width: 800px; width: 90%; padding: 2rem 0; }
+        .timeline { position: relative; border-left: 2px solid #00f2ff; padding-left: 20px; margin: 2rem 0; }
+        .event { margin-bottom: 2rem; position: relative; cursor: pointer; transition: transform 0.2s; }
+        .event:hover { transform: translateX(10px); }
+        .event::before { content: ''; position: absolute; left: -27px; top: 5px; width: 12px; height: 12px; background: #00f2ff; border-radius: 50%; box-shadow: 0 0 8px #00f2ff; }
+        .date { font-weight: bold; color: #00f2ff; }
+        .quiz-box { background: #16213e; padding: 2rem; border-radius: 10px; border: 1px solid #0f3460; margin-top: 2rem; }
+        button { background: #0f3460; color: white; border: 1px solid #00f2ff; padding: 10px 20px; cursor: pointer; border-radius: 5px; margin-top: 10px; }
+        button:hover { background: #00f2ff; color: #0a0a0c; }
+        .result { margin-top: 1rem; font-weight: bold; color: #00f2ff; }
+    </style>
+</head>
+<body>
+<header><h1>The Evolution of Connection</h1><p>Tracing the digital pulse.</p></header>
+<div class="container">
+    <div class="timeline">
+        <div class="event"><div class="date">1969</div><div><strong>ARPANET:</strong> The first message sent between UCLA and SRI.</div></div>
+        <div class="event"><div class="date">1983</div><div><strong>TCP/IP:</strong> The official adoption of the Internet Protocol.</div></div>
+        <div class="event"><div class="date">1989</div><div><strong>The Web:</strong> Tim Berners-Lee invents the World Wide Web.</div></div>
+        <div class="event"><div class="date">2007</div><div><strong>Mobile Era:</strong> Smartphones change how we connect.</div></div>
+        <div class="event"><div class="date">2023+</div><div><strong>AI Revolution:</strong> Intelligent, generative web experiences.</div></div>
+    </div>
+    <div class="quiz-box" id="quiz">
+        <h3>Cyber Trivia</h3>
+        <p id="question">What does HTTP stand for?</p>
+        <input type="text" id="answer" style="width: 100%; padding: 8px; margin-bottom: 10px; background: #0a0a0c; border: 1px solid #00f2ff; color: white;">
+        <button onclick="checkAnswer()">Submit</button>
+        <div id="feedback" class="result"></div>
+    </div>
+</div>
+<script>
+const quizData = [
+    { q: "What was the first packet-switched network?", a: "arpanet" },
+    { q: "Who invented the World Wide Web?", a: "tim berners-lee" },
+    { q: "What does HTML stand for?", a: "hypertext markup language" }
+];
+let currentIdx = 0;
+function checkAnswer() {
+    const userVal = document.getElementById('answer').value.toLowerCase().trim();
+    const feedback = document.getElementById('feedback');
+    if (userVal === quizData[currentIdx].a) {
+        currentIdx++;
+        if (currentIdx < quizData.length) {
+            feedback.innerText = "Correct! Next question...";
+            document.getElementById('question').innerText = quizData[currentIdx].q;
+            document.getElementById('answer').value = "";
+        } else {
+            feedback.innerText = "Master Hacker! You completed the quiz.";
+            document.getElementById('question').innerText = "Quiz Complete!";
+        }
+    } else {
+        feedback.innerText = "Incorrect. Try again.";
+    }
+}
+</script>
+</body>
+</html>
